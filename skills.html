@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://blueshieldpro.com.br/skills.html">
   <link rel="describedby" type="text/plain" href="/llms.txt">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0E0E0F">
 
   <!-- Meta Pixel (arquivo único, NÃO remover) -->
   <script src="/js/pixel.js"></script>
@@ -29,10 +29,10 @@
   <!-- Fontes do padrão novo (Playfair Display, Lora, Inter). Carregamento
        sem bloquear a pintura, como a página já fazia com a fonte antiga:
        esta página recebe tráfego pago e o primeiro quadro é o preço. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@500;600&display=swap"></noscript>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tema.css">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -1173,7 +1173,7 @@
           <a href="index.html" class="logo" aria-label="BlueShieldPro, página inicial">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M24 4 6 11v13c0 11 7.7 17.6 18 20 10.3-2.4 18-9 18-20V11L24 4z" fill="currentColor"/>
-              <path d="m17 24 5 5 9-11" stroke="#141414" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m17 24 5 5 9-11" stroke="#0E0E0F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span>BlueShield<em>Pro</em></span>
           </a>
@@ -1254,5 +1254,6 @@
   <script src="js/medicao.js" defer></script>
   <script src="js/cupom.js" defer></script>
   <script src="js/pagamento.js" defer></script>
+<script src="/js/motion.js" defer></script>
 </body>
 </html>
