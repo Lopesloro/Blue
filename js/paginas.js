@@ -21,7 +21,7 @@
   if (!home && !semBlocos.includes(pagina)) {
     const heroC = $('.hero--pagina .hero-conteudo');
     const titulos = $$('main .titulo-secao');
-    if (heroC && titulos.length) {
+    if (heroC && titulos.length && !$('.pg-blocos', heroC)) { // as páginas já trazem os blocos no HTML (sem salto de layout); isto é só reserva
       titulos.forEach((h, i) => { if (!h.id) h.id = 'secao-' + (i + 1); });
       const itens = titulos.slice(0, 6).map(h => `<li><a href="#${h.id}">${h.textContent.trim()}</a></li>`).join('');
       const blocos = document.createElement('div');

@@ -363,7 +363,9 @@ void main(){
   const hero = $('.h-hero');
   if (hero) {
     const linhas = $$('h1 .h-linha > span', hero);
-    const resto = $$('[data-intro]', hero).filter(el => el.tagName !== 'H1');
+    /* o <p> do hero é o maior texto da primeira tela (LCP): fica parado e visível desde o primeiro
+       quadro. Animar a opacidade dele empurrava o LCP para 7,4 s no celular. */
+    const resto = $$('[data-intro]', hero).filter(el => el.tagName !== 'H1' && el.tagName !== 'P');
     const h1 = $('h1', hero);
     const tl = gsap.timeline({ delay: .15 });
     gsap.set(h1, { opacity: 1 });

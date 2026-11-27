@@ -294,7 +294,7 @@ a.card:hover, a.card-servico:hover { border-color: var(--text-1); transform: tra
 .h-linha > span { display: block; }
 
 /* ---------- estados ocultos SÓ antes do JS confirmar (failsafe 2,2 s no <head>) ---------- */
-html.m:not(.m-ok) [data-intro] { opacity: 0; }
+html.m:not(.m-ok) [data-intro]:not(p) { opacity: 0; } /* o <p> do hero e o LCP: nasce visivel */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
