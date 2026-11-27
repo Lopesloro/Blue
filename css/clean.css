@@ -481,3 +481,24 @@ a.orc-bloco:hover { border-color: var(--tinta); }
 .orc-canais b { font: 600 16px/1.2 var(--display); }
 .orc-canais p { font-size: 14px; color: var(--tinta-2); margin: 8px 0 14px; }
 .orc-links { font-size: 13px; color: var(--tinta-3); margin: 4px 0 0; }
+
+/* ---------- projetos próprios (Ripen e Boron) ---------- */
+.h-proprios { margin-top: clamp(56px, 7vw, 112px); }
+.h-proprios-cab { display: grid; gap: 14px; margin-bottom: 22px; }
+@media (min-width: 900px) { .h-proprios-cab { grid-template-columns: 1fr 1fr; align-items: end; } }
+.h-proprios-lead { margin: 0; color: var(--tinta-2); max-width: 34em; }
+.h-proprios-grade { display: grid; gap: 12px; }
+@media (min-width: 900px) { .h-proprios-grade { grid-template-columns: 1fr 1fr; } }
+.h-proprio { display: grid; background: var(--branco); border: 1px solid var(--filete); border-radius: var(--raio); overflow: hidden; text-decoration: none; color: var(--tinta); transition: border-color .4s, transform .7s var(--ease-out); }
+.h-proprio:hover { border-color: var(--tinta); transform: translateY(-4px); }
+.h-proprio-midia { position: relative; aspect-ratio: 8 / 5; overflow: hidden; background: var(--papel); border-bottom: 1px solid var(--filete); }
+.h-proprio-midia img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease-out); }
+.h-proprio:hover .h-proprio-midia img { transform: scale(1.04); }
+.h-proprio:hover .h-trab-etq, .h-proprio:focus-visible .h-trab-etq { transform: none; opacity: 1; }
+.h-proprio-corpo { padding: 20px 22px 22px; display: grid; gap: 8px; }
+.h-proprio-corpo h3 { margin: 0; font-size: 24px; letter-spacing: -.035em; }
+.h-proprio-corpo p { margin: 0; color: var(--tinta-2); font-size: 15px; }
+.h-proprio-tags { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.h-proprio-tags li { font-size: 12px; background: var(--fundo); border: 1px solid var(--filete); border-radius: 7px; padding: 6px 9px; color: var(--tinta); margin: 0; }
+.secao .h-proprios { margin-top: 0; }
+.secao .h-proprios .h-rotulo { display: none !important; }
