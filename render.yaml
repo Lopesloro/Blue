@@ -89,6 +89,22 @@ services:
         name: Cache-Control
         value: public, max-age=604800
 
+      # Fontes e fotos dos trabalhos: nomes estáveis, cache de 7 dias.
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*.webp
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*.jpg
+        name: Cache-Control
+        value: public, max-age=604800
+
+      # Material interno de anúncio vai junto no deploy: fora da busca.
+      - path: /midia/anuncios/fontes/*
+        name: X-Robots-Tag
+        value: noindex
+
       # Arquivos de SEO: revalidação diária.
       - path: /robots.txt
         name: Cache-Control

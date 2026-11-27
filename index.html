@@ -9,7 +9,7 @@
   <meta name="description" content="Criação de sites, sistemas e automações sob medida para empresas. Preço e prazo por escrito antes de começar. Online em todo o Brasil e presencial em Campinas.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://blueshieldpro.com.br/">
-  <meta name="theme-color" content="#0E0E0F">
+  <meta name="theme-color" content="#F3F1EC">
 
   <!-- Meta Pixel (arquivo único, NÃO remover) -->
   <script src="/js/pixel.js"></script>
@@ -30,6 +30,7 @@
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/clean.css">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -46,6 +47,7 @@
         "name": "BlueShieldPro",
         "url": "https://blueshieldpro.com.br/",
         "email": "blueshieldpro01@gmail.com",
+        "telephone": "+55-19-99833-4896",
         "taxID": "68.117.082/0001-92",
         "identifier": { "@type": "PropertyValue", "propertyID": "CNPJ", "value": "68.117.082/0001-92" },
         "description": "A BlueShieldPro faz criação de sites, sistemas para organizar a empresa e automações sob medida, de consultórios, escritórios e lojas a indústrias. Também vende Skills de IA por cargo. Atendimento online para todo o Brasil e presencial em Campinas e região.",
@@ -67,7 +69,7 @@
           { "@type": "City", "name": "Jaguariúna" },
           { "@type": "City", "name": "Americana" }
         ],
-        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "blueshieldpro01@gmail.com", "url": "https://blueshieldpro.com.br/orcamento.html", "availableLanguage": "pt-BR", "areaServed": "BR" },
+        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "blueshieldpro01@gmail.com", "telephone": "+55-19-99833-4896", "url": "https://blueshieldpro.com.br/orcamento.html", "availableLanguage": "pt-BR", "areaServed": "BR" },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "O que fazemos",
@@ -109,14 +111,10 @@
 
 <header class="header header--faixa">
   <div class="faixa-topo">
-    <div class="container faixa-topo-inner">
-      <span class="faixa-topo-item faixa-topo-item--larga">Sites e sistemas sob medida para a sua empresa</span>
-      <span class="faixa-topo-item">Presencial em Campinas e região</span>
-      <a class="faixa-topo-item" data-whats href="#">WhatsApp</a>
-    </div>
+    <div class="h-ticker"><div class="h-ticker-trilho"><span>Preço e prazo por escrito antes de começar</span><span>Código e domínio no nome da sua empresa</span><span>Você fala direto com quem faz</span><span>Presencial em Campinas e região, online no Brasil</span><span>Orçamento sem custo</span><span>CNPJ 68.117.082/0001-92</span><a data-whats href="#">Chamar no WhatsApp</a><span aria-hidden="true">Preço e prazo por escrito antes de começar</span><span aria-hidden="true">Código e domínio no nome da sua empresa</span><span aria-hidden="true">Você fala direto com quem faz</span><span aria-hidden="true">Presencial em Campinas e região, online no Brasil</span><span aria-hidden="true">Orçamento sem custo</span><span aria-hidden="true">CNPJ 68.117.082/0001-92</span><a data-whats href="#" tabindex="-1" aria-hidden="true">Chamar no WhatsApp</a></div></div>
   </div>
   <div class="container header-inner">
-    <a href="index.html" class="logo" aria-label="BlueShieldPro, página inicial">
+    <a href="/" class="logo" aria-label="BlueShieldPro, página inicial">
       <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M24 4 6 11v13c0 11 7.7 17.6 18 20 10.3-2.4 18-9 18-20V11L24 4z" fill="currentColor"/>
         <path d="m17 24 5 5 9-11" stroke="#0E0E0F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -139,7 +137,7 @@
 </header>
 
 <nav class="mobile-nav" id="menu-mobile" aria-label="Menu">
-  <a href="index.html">Início</a>
+  <a href="/">Início</a>
   <a href="servicos.html">Serviços</a>
   <a href="solucoes.html">Segmentos</a>
   <a href="portfolio.html">Trabalhos</a>
@@ -151,11 +149,20 @@
 
 <main id="conteudo" class="conteudo conteudo--home">
 
-  <!-- 1. HERO -->
-  <section class="h-hero escuro" aria-labelledby="hero-titulo">
-    <canvas class="h-gl" data-silk="#0E0E0F,#26262A,#8C8A86" aria-hidden="true"></canvas>
+  <!-- 1. HERO: frase no centro, telas reais em volta (Floema) -->
+  <section class="h-hero" aria-labelledby="hero-titulo">
+    <div class="h-constel" aria-hidden="true" data-constel>
+      <div class="h-astro" style="--x:12%;--y:30%;--w:200px" data-p="1.2"><img src="midia/trabalhos/cintia-godoy-640.webp" alt="" width="640" height="400"></div>
+      <div class="h-astro" style="--x:86%;--y:26%;--w:220px" data-p="1.4"><img src="midia/trabalhos/phaguas-640.webp" alt="" width="640" height="400"></div>
+      <div class="h-astro" style="--x:24%;--y:14%;--w:150px" data-p=".7" data-desk><div class="h-mini"><b>Novo pedido de orçamento</b>Clínica em Valinhos quer site com agenda</div></div>
+      <div class="h-astro" style="--x:76%;--y:13%;--w:140px" data-p=".6" data-desk><div class="h-mini h-mini--preto"><b>Proposta enviada</b>Escopo, prazo e preço por escrito</div></div>
+      <div class="h-astro" style="--x:7%;--y:62%;--w:160px" data-p="1"><div class="h-mini h-mini--bolha"><b>WhatsApp</b>Oi! Vi o site e queria agendar.</div></div>
+      <div class="h-astro" style="--x:92%;--y:58%;--w:160px" data-p=".9"><div class="h-mini"><b>Pedidos do dia</b><div class="bar"><i style="--v:78%"></i></div><div class="bar"><i style="--v:46%"></i></div></div></div>
+      <div class="h-astro" style="--x:18%;--y:84%;--w:130px" data-p=".8" data-desk><div class="h-mini"><b>Lembrete enviado</b><span class="ok">09:00 · automático</span></div></div>
+      <div class="h-astro" style="--x:90%;--y:74%;--w:140px" data-p="1.1" data-desk><div class="h-mini"><b>Domínio</b>registrado no nome do cliente</div></div>
+    </div>
     <div class="h-wrap">
-      <p class="h-rotulo" data-intro>BlueShieldPro · Campinas e todo o Brasil</p>
+      <p class="h-chip" data-intro><i></i>Campinas e todo o Brasil</p>
       <h1 id="hero-titulo" data-intro>
         <span class="h-linha"><span>Criação de sites</span></span>
         <span class="h-linha"><span>e sistemas do jeito</span></span>
@@ -174,6 +181,12 @@
         <li>Clientes reais, com site no ar</li>
       </ul>
     </div>
+    <p class="h-rolar" aria-hidden="true">Role para<br>conhecer ↓</p>
+    <a class="h-flutua" href="#como" data-intro>
+      <b>Do pedido ao ar em 4 passos</b>
+      <small>Veja como funciona, segure o botão</small>
+      <span aria-hidden="true">↗</span>
+    </a>
   </section>
 
   <!-- 2. PROVA IMEDIATA -->
@@ -208,7 +221,7 @@
   </section>
 
   <!-- 4. O QUE FAZEMOS -->
-  <section class="h-cap escuro" aria-labelledby="fazemos-titulo">
+  <section class="h-cap" id="fazemos" aria-labelledby="fazemos-titulo">
     <div class="h-wrap">
       <div class="h-cabeca h-cabeca--lado">
         <div>
@@ -218,20 +231,20 @@
         <p class="h-lead">Cada projeto começa pelo jeito que a sua empresa já trabalha. A tecnologia vem depois, e só a que for necessária.</p>
       </div>
       <div class="h-bento">
-        <a class="h-bloco h-bloco--site" href="servicos.html#sites" data-rv>
+        <a class="h-bloco h-bloco--site" href="servicos.html#sites" style="--i:0">
           <span class="h-bloco-num">01 · Para ser encontrado</span>
           <h3>Site da empresa</h3>
           <p>Quem procura você no Google entende o que você faz, onde atende e chama com um toque.</p>
-          <span class="h-link">Ver sites</span>
+          <span class="h-link">Ver como é um site da BlueShieldPro</span>
           <div class="h-bloco-midia" data-clip>
             <img src="midia/trabalhos/cintia-godoy-960.webp" srcset="midia/trabalhos/cintia-godoy-640.webp 640w, midia/trabalhos/cintia-godoy-960.webp 960w" sizes="(max-width: 900px) 92vw, 720px" width="960" height="600" loading="lazy" decoding="async" alt="Site da Cíntia Godoy feito pela BlueShieldPro: sala de atendimento do spa com o botão de agendar">
           </div>
         </a>
-        <a class="h-bloco h-bloco--sis" href="servicos.html#sistemas" data-rv>
+        <a class="h-bloco h-bloco--sis" href="servicos.html#sistemas" style="--i:1">
           <span class="h-bloco-num">02 · Para organizar</span>
           <h3>Sistema para organizar a empresa</h3>
           <p>Agenda, clientes, estoque, pedidos e financeiro num lugar só, no lugar de planilhas e mensagens soltas.</p>
-          <span class="h-link">Ver sistemas</span>
+          <span class="h-link">Ver sistemas sob medida</span>
           <div class="h-tela" aria-label="Exemplo ilustrativo de painel">
             <div class="h-tela-linha"><span>Pedidos do dia</span><b>por status</b></div>
             <div class="h-tela-barra" style="--v:78%"><i></i></div>
@@ -242,20 +255,25 @@
             <small style="color:var(--prata-2)">Exemplo ilustrativo</small>
           </div>
         </a>
-        <a class="h-bloco h-bloco--auto" href="servicos.html#automacoes" data-rv>
-          <div>
-            <span class="h-bloco-num">03 · Para ganhar tempo</span>
-            <h3>Automações e Skills de IA</h3>
-            <p>Lembretes, cobranças e relatórios passam a acontecer sozinhos, e os programas da empresa passam a conversar entre si.</p>
+        <a class="h-bloco h-bloco--auto" href="servicos.html#automacoes" style="--i:2">
+          <span class="h-bloco-num">03 · Para ganhar tempo</span>
+          <h3>Automações e Skills de IA</h3>
+          <p>Lembretes, cobranças e relatórios passam a acontecer sozinhos, e os programas da empresa passam a conversar entre si.</p>
+          <span class="h-link">Ver automação de processos</span>
+          <div class="h-auto" aria-label="Exemplo ilustrativo de automações">
+            <div class="h-auto-item" data-rv><i>✓</i><div><b>Lembrete de consulta</b>enviado pelo WhatsApp</div><time>08:00</time></div>
+            <div class="h-auto-item" data-rv><i>R$</i><div><b>Cobrança do mês</b>boleto saiu sozinho</div><time>09:30</time></div>
+            <div class="h-auto-item" data-rv><i>↗</i><div><b>Relatório da semana</b>chegou no e-mail do dono</div><time>18:00</time></div>
+            <div class="h-auto-item" data-rv><i>⇄</i><div><b>Pedido do site</b>caiu na planilha do estoque</div><time>agora</time></div>
+            <small>Exemplo ilustrativo</small>
           </div>
-          <span class="h-link">Ver automações</span>
         </a>
       </div>
     </div>
   </section>
 
   <!-- 5. TRABALHOS NO AR -->
-  <section class="h-cap" aria-labelledby="trabalhos-titulo">
+  <section class="h-cap" id="trabalhos" aria-labelledby="trabalhos-titulo">
     <div class="h-wrap">
       <div class="h-cabeca h-cabeca--lado">
         <div>
@@ -296,7 +314,7 @@
   </section>
 
   <!-- 6. OFERTA: SKILLS POR CARGO -->
-  <section class="h-cap escuro h-oferta" id="skills" aria-labelledby="skills-titulo">
+  <section class="h-cap h-oferta" id="skills" aria-labelledby="skills-titulo">
     <div class="h-wrap">
       <div class="h-cabeca h-cabeca--lado">
         <div>
@@ -348,13 +366,32 @@
   </section>
 
   <!-- 7. COMO FUNCIONA -->
-  <section class="h-cap" aria-labelledby="como-titulo">
+  <section class="h-cap" id="como" aria-labelledby="como-titulo">
     <div class="h-wrap">
       <div class="h-cabeca">
         <p class="h-rotulo">Como funciona</p>
         <h2 class="h-h2" id="como-titulo" data-linhas><span class="h-linha"><span>Do primeiro contato</span></span><span class="h-linha"><span>à entrega, em <em>4 passos</em></span></span></h2>
       </div>
-      <ol class="h-passos" data-filetes>
+      <div class="h-como">
+        <div class="h-mostrador" data-mostrador>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="marcas" cx="100" cy="100" r="96" fill="none" stroke-width="3" stroke-dasharray="0.6 4.4"/>
+            <circle class="trilha" cx="100" cy="100" r="86" fill="none" stroke-width="2"/>
+            <circle class="arco" cx="100" cy="100" r="86" fill="none" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+          </svg>
+          <div class="h-mostrador-centro" aria-live="polite">
+            <small data-m-etapa>Antes de começar</small>
+            <b data-m-titulo>Segure para ver o caminho</b>
+            <span data-m-texto>Cada passo acende enquanto você segura.</span>
+            <button class="h-segure" type="button" data-segure>Segure aqui</button>
+          </div>
+        </div>
+        <div class="h-como-texto">
+          <p>Nada começa sem você saber o que vai receber, quando e por quanto. Um site costuma levar de 1 a 3 semanas e um sistema de 1 a 4 meses; o prazo do seu projeto vem por escrito na proposta.</p>
+          <p><a class="h-link" href="processo.html">Ver o processo em detalhe</a></p>
+        </div>
+      </div>
+      <ol class="h-passos" data-filetes data-passos>
         <li><h3>Você conta o que precisa</h3><p>Pelo WhatsApp, pelo formulário ou numa conversa. Não precisa saber o nome técnico de nada.</p></li>
         <li><h3>Recebe a proposta por escrito</h3><p>Com o que entra no projeto, o prazo e o preço, para decidir com calma.</p><span class="h-prazo">O orçamento não custa nada</span></li>
         <li><h3>Acompanha e aprova</h3><p>Você vê cada parte pronta e pede ajustes antes de seguir.</p></li>
@@ -364,7 +401,7 @@
   </section>
 
   <!-- 8. RAMOS -->
-  <section class="h-cap h-cap--papel" aria-labelledby="ramos-titulo">
+  <section class="h-cap h-cap--papel" id="ramos" aria-labelledby="ramos-titulo">
     <div class="h-wrap">
       <div class="h-cabeca h-cabeca--lado">
         <div>
@@ -386,7 +423,7 @@
   </section>
 
   <!-- 9. PERGUNTAS -->
-  <section class="h-cap" aria-labelledby="perguntas-titulo">
+  <section class="h-cap" id="perguntas" aria-labelledby="perguntas-titulo">
     <div class="h-wrap h-faq">
       <div>
         <p class="h-rotulo">Antes de pedir</p>
@@ -431,13 +468,18 @@
         <div><b>Você fala com quem faz</b><span>Quem conversa com você é quem desenvolve, sem intermediário.</span></div>
         <div><b>Perto ou a distância</b><span>Presencial em Campinas e região, online no resto do Brasil.</span></div>
       </div>
+      <div class="h-numeros">
+        <div class="h-num" data-rv><b>R$ 0</b><span>para pedir orçamento e receber a proposta por escrito</span></div>
+        <div class="h-num" data-rv><b>4</b><span>passos do primeiro contato ao site no ar</span></div>
+        <div class="h-num" data-rv><b>9</b><span>cidades da região de Campinas com reunião presencial</span></div>
+        <div class="h-num" data-rv><b>100%</b><span>do código, do domínio e dos acessos no nome da sua empresa</span></div>
+      </div>
       <p class="h-cnpj"><a class="h-link" href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpj_Solicitacao.asp" target="_blank" rel="noopener">Consultar o CNPJ 68.117.082/0001-92 na Receita Federal<span class="sr-only"> (abre em nova aba)</span></a></p>
     </div>
   </section>
 
   <!-- 11. CTA FINAL -->
-  <section class="h-cap escuro h-cta" aria-labelledby="chamada-titulo">
-    <canvas class="h-gl" data-silk="#0E0E0F,#1F1F22,#5C5A57" aria-hidden="true"></canvas>
+  <section class="h-cap h-cta" id="contato" aria-labelledby="chamada-titulo">
     <div class="h-wrap">
       <p class="h-rotulo">Próximo passo</p>
       <h2 id="chamada-titulo" data-linhas><span class="h-linha"><span>Conte o que</span></span><span class="h-linha"><span>você <em>precisa</em></span></span></h2>
@@ -451,11 +493,20 @@
 
 </main>
 
+<nav class="h-doca" aria-label="Seções da página" data-doca>
+  <a href="#fazemos" data-curto>Serviços</a>
+  <a href="#trabalhos">Trabalhos</a>
+  <a href="#skills">Skills de IA</a>
+  <a href="#como">Como funciona</a>
+  <a href="#perguntas">Dúvidas</a>
+  <a class="h-doca-cta" href="orcamento.html">Pedir orçamento</a>
+</nav>
+
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-marca">
-        <a href="index.html" class="logo" aria-label="BlueShieldPro, página inicial">
+        <a href="/" class="logo" aria-label="BlueShieldPro, página inicial">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M24 4 6 11v13c0 11 7.7 17.6 18 20 10.3-2.4 18-9 18-20V11L24 4z" fill="currentColor"/>
             <path d="m17 24 5 5 9-11" stroke="#0E0E0F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -467,7 +518,7 @@
       <nav aria-label="Navegar no site">
         <h2>Navegar</h2>
         <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
+          <li><a href="/">Início</a></li>
           <li><a href="sobre.html">Sobre</a></li>
           <li><a href="servicos.html">Serviços</a></li>
           <li><a href="solucoes.html">Segmentos</a></li>
@@ -480,7 +531,7 @@
       <div>
         <h2>Contato</h2>
         <ul class="footer-links">
-          <li><a data-whats href="#">WhatsApp</a></li>
+          <li><a data-whats href="https://wa.me/5519998334896">WhatsApp (19) 99833-4896</a></li>
           <li><a href="mailto:blueshieldpro01@gmail.com">blueshieldpro01@gmail.com</a></li>
           <li><a href="orcamento.html">Pedir orçamento</a></li>
           <li><a href="https://www.instagram.com/blueshieldpro01/" target="_blank" rel="noopener">Instagram</a></li>

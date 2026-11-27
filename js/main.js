@@ -120,6 +120,31 @@ window.setTimeout(function () {
   if (!window.__bspRevealLigado) document.documentElement.classList.remove('js-anima');
 }, 3000);
 
+/* De onde veio a visita: assistentes de IA viram um evento próprio no GA4,
+   porque o relatório padrão joga tudo em "referral" e a IA some no meio.
+   Também marca clique em link externo (trabalhos no ar, Instagram). */
+(function () {
+  try {
+    var ref = document.referrer || '';
+    var ias = { 'chatgpt.com': 'ChatGPT', 'chat.openai.com': 'ChatGPT', 'perplexity.ai': 'Perplexity', 'gemini.google.com': 'Gemini',
+      'copilot.microsoft.com': 'Copilot', 'bing.com/chat': 'Copilot', 'claude.ai': 'Claude', 'you.com': 'You', 'meta.ai': 'Meta AI', 'deepseek.com': 'DeepSeek' };
+    var origem = null;
+    Object.keys(ias).forEach(function (k) { if (!origem && ref.indexOf(k) > -1) origem = ias[k]; });
+    var utm = (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1];
+    if (!origem && utm && /chatgpt|openai|perplexity|gemini|copilot|claude/i.test(utm)) origem = decodeURIComponent(utm);
+    var manda = function (nome, params) { if (typeof window.gtag === 'function') window.gtag('event', nome, params); };
+    if (origem && !sessionStorage.getItem('bsp_ia')) {
+      sessionStorage.setItem('bsp_ia', origem);
+      window.addEventListener('load', function () { manda('visita_de_ia', { assistente: origem, pagina: location.pathname }); });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="http"]');
+      if (!a || a.hostname === location.hostname || /wa\.me|whatsapp/.test(a.href)) return;
+      manda('clique_saida', { destino: a.hostname, texto: (a.textContent || '').trim().slice(0, 60) });
+    }, true);
+  } catch (e) {}
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -416,7 +441,17 @@ document.addEventListener('DOMContentLoaded', () => {
           body: new FormData(form),
           headers: { Accept: 'application/json' }
         });
-        const data = await res.json();
+        let data;
+        try { data = await res.json(); }
+        catch (_) {
+          /* Resposta que não é JSON = desafio do Cloudflare na frente do
+             Web3Forms (medido em 26/11/2026). O fetch não resolve o desafio,
+             mas o navegador resolve num envio normal do formulário, então
+             caímos para ele em vez de mostrar "Não enviado" e perder o lead. */
+          const erroNav = new Error('resposta_nao_json_' + res.status);
+          erroNav.reenviar = true;
+          throw erroNav;
+        }
 
         if (data.success) {
           bspConversao(BSP.conversaoFormulario, 1.0, 'formulario_orcamento');
@@ -432,6 +467,16 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(data.message || 'Falha no envio');
         }
       } catch (err) {
+        try {
+          if (typeof gtag === 'function') gtag('event', 'formulario_falhou', { motivo: String(err && err.message || err).slice(0, 80) });
+        } catch (_) {}
+        // Falha de rede ou desafio do Cloudflare: tenta uma vez pelo envio nativo.
+        if ((err && err.reenviar || err instanceof TypeError) && !form.dataset.reenviado) {
+          form.dataset.reenviado = '1';
+          bspConversao(BSP.conversaoFormulario, 1.0, 'formulario_orcamento_nativo');
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
         btn.disabled = false;
         btn.innerHTML = originalHTML;
         if (falha) {

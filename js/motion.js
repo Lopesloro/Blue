@@ -141,6 +141,71 @@ void main(){
     requestAnimationFrame(passo);
   })();
 
+  /* ---------- doca flutuante de seções (Ripen): aparece depois do hero ---------- */
+  (() => {
+    const doca = $('[data-doca]'), heroEl = $('.h-hero');
+    if (!doca || !heroEl) return;
+    const links = $$('a[href^="#"]', doca);
+    new IntersectionObserver(([en]) => doca.classList.toggle('visivel', !en.isIntersecting), { threshold: .15 }).observe(heroEl);
+    const rodape = $('.footer');
+    if (rodape) new IntersectionObserver(([en]) => doca.classList.toggle('no-fim', en.isIntersecting)).observe(rodape);
+    const secoes = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const io = new IntersectionObserver(ens => ens.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('atual', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    secoes.forEach(s => io.observe(s));
+  })();
+
+  /* ---------- mostrador "segure para avançar" (Ripen) ---------- */
+  (() => {
+    const box = $('[data-mostrador]'), bot = $('[data-segure]');
+    if (!box || !bot) return;
+    const arco = $('.arco', box), etapa = $('[data-m-etapa]', box), titulo = $('[data-m-titulo]', box), texto = $('[data-m-texto]', box);
+    const lista = $('[data-passos]'), itens = lista ? $$('li', lista) : [];
+    const passos = itens.map((li, i) => ({ t: $('h3', li).textContent, p: $('p', li).textContent, n: i + 1 }));
+    const inicial = { e: etapa.textContent, t: titulo.textContent, x: texto.textContent };
+    const total = passos.length || 4, DUR = 4.2; // segundos segurando para encher
+    let v = 0, segurando = false, raf = 0, ultimo = 0, atual = -1, completo = false;
+    const pinta = () => {
+      arco.style.strokeDashoffset = (100 - v * 100).toFixed(2);
+      const i = v <= 0.001 ? -1 : Math.min(total - 1, Math.floor(v * total - 1e-6));
+      if (i === atual) return;
+      atual = i;
+      if (lista) { lista.classList.toggle('tem-atual', i >= 0); itens.forEach((li, k) => li.classList.toggle('atual', k === i)); }
+      if (i < 0) { etapa.textContent = inicial.e; titulo.textContent = inicial.t; texto.textContent = inicial.x; return; }
+      const p = passos[i];
+      etapa.textContent = `Passo ${p.n} de ${total}`; titulo.textContent = p.t; texto.textContent = p.p;
+    };
+    const fecha = () => {
+      completo = true; segurando = false; bot.classList.remove('ativo'); bot.textContent = 'Pedir orçamento';
+      try { if (window.gtag) window.gtag('event', 'mostrador_completo'); } catch (_) {}
+    };
+    const quadro = agora => {
+      const dt = ultimo ? Math.min(.05, (agora - ultimo) / 1000) : 0; ultimo = agora;
+      if (segurando) v = Math.min(1, v + dt / DUR);
+      else if (!completo) v = Math.max(0, v - dt / 2.4);
+      if (v >= 1 && !completo) fecha();
+      pinta();
+      if (segurando || (!completo && v > 0)) raf = requestAnimationFrame(quadro); else ultimo = 0;
+    };
+    const comeca = e => {
+      if (completo) { location.href = 'orcamento.html'; return; }
+      if (e) e.preventDefault();
+      segurando = true; bot.classList.add('ativo'); cancelAnimationFrame(raf); ultimo = 0; raf = requestAnimationFrame(quadro);
+    };
+    const para = () => { if (!segurando) return; segurando = false; bot.classList.remove('ativo'); cancelAnimationFrame(raf); ultimo = 0; raf = requestAnimationFrame(quadro); };
+    if (reduce) { // sem animação: cada toque avança um passo
+      bot.addEventListener('click', () => { if (completo) { location.href = 'orcamento.html'; return; } v = Math.min(1, (atual + 2) / total); pinta(); if (v >= 1) fecha(); });
+      return;
+    }
+    bot.addEventListener('pointerdown', comeca);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => bot.addEventListener(t, para));
+    bot.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) comeca(e); });
+    bot.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') para(); });
+    bot.addEventListener('contextmenu', e => e.preventDefault());
+  })();
+
   /* ---------- sem GSAP ou com movimento reduzido: tudo já está visível ---------- */
   if (!window.gsap || !window.ScrollTrigger || reduce || !html.classList.contains('m')) { pronto(); return; }
 
@@ -170,8 +235,36 @@ void main(){
     const tl = gsap.timeline({ delay: .15 });
     gsap.set(h1, { opacity: 1 });
     tl.fromTo(linhas, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: .09, ease: 'circ.out' })
-      .fromTo(resto, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: .08, ease: EXPO }, '-=.7')
-      .fromTo('.h-gl', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0);
+      .fromTo(resto, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: .08, ease: EXPO }, '-=.7');
+    if ($('.h-gl', hero)) tl.fromTo($('.h-gl', hero), { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0);
+    /* webview que congela o rAF (Instagram, aba em segundo plano) deixaria o título
+       preso embaixo da máscara: em 3,2 s a intro é finalizada à força. */
+    setTimeout(() => { if (tl.progress() < 1) tl.progress(1); }, 3200);
+  }
+
+  /* constelação do hero (Floema): telas chegam do centro, seguem o mouse e se abrem na rolagem */
+  const constel = $('[data-constel]');
+  if (constel && hero) {
+    const astros = $$('.h-astro', constel).filter(el => el.offsetParent !== null);
+    const meio = innerWidth / 2;
+    const chegada = gsap.fromTo(astros, { opacity: 0, scale: .6, x: (i, el) => (meio - (el.getBoundingClientRect().left + el.offsetWidth / 2)) * .35, y: 40 },
+      { opacity: 1, scale: 1, x: 0, y: 0, duration: 1.8, stagger: { each: .07, from: 'random' }, ease: 'expo.out', delay: .35});
+    setTimeout(() => { if (chegada.progress() < 1) chegada.progress(1); }, 3600);
+    astros.forEach(el => {
+      const p = parseFloat(el.dataset.p || 1);
+      const interno = el.firstElementChild;
+      const lado = el.getBoundingClientRect().left + el.offsetWidth / 2 < meio ? -1 : 1;
+      gsap.to(interno, { x: lado * 140 * p, y: -120 * p, rotate: lado * 4 * p, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .8 } });
+      if (fino) {
+        const xTo = gsap.quickTo(interno, 'xPercent', { duration: 1.4, ease: 'expo.out' }), yTo = gsap.quickTo(interno, 'yPercent', { duration: 1.4, ease: 'expo.out' });
+        el._m = (nx, ny) => { xTo(nx * 22 * p); yTo(ny * 22 * p); };
+      }
+    });
+    if (fino) hero.addEventListener('pointermove', e => {
+      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+      astros.forEach(el => el._m && el._m(nx, ny));
+    });
   }
   pronto(); // a partir daqui o GSAP controla os estados (inline); o CSS não esconde mais nada
 
