@@ -71,11 +71,7 @@
 
 <header class="header header--faixa">
   <div class="faixa-topo">
-    <div class="container faixa-topo-inner">
-      <span class="faixa-topo-item faixa-topo-item--larga">Sites e sistemas sob medida para a sua empresa</span>
-      <span class="faixa-topo-item">Presencial em Campinas e região</span>
-      <a class="faixa-topo-item" data-whats href="#">WhatsApp</a>
-    </div>
+    <div class="h-ticker"><div class="h-ticker-trilho"><span>Preço e prazo por escrito antes de começar</span><span>Código e domínio no nome da sua empresa</span><span>Você fala direto com quem faz</span><span>Presencial em Campinas e região, online no Brasil</span><span>Orçamento sem custo</span><span>CNPJ 68.117.082/0001-92</span><a data-whats href="#">Chamar no WhatsApp</a><span aria-hidden="true">Preço e prazo por escrito antes de começar</span><span aria-hidden="true">Código e domínio no nome da sua empresa</span><span aria-hidden="true">Você fala direto com quem faz</span><span aria-hidden="true">Presencial em Campinas e região, online no Brasil</span><span aria-hidden="true">Orçamento sem custo</span><span aria-hidden="true">CNPJ 68.117.082/0001-92</span><a data-whats href="#" tabindex="-1" aria-hidden="true">Chamar no WhatsApp</a></div></div>
   </div>
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="BlueShieldPro, página inicial">
@@ -123,6 +119,7 @@
           </ol>
         </nav>
         <h1 id="pagina-titulo">Peça o orçamento do seu site ou sistema</h1>
+        <p class="orc-sub">Três etapas curtas. Ao lado, o rascunho do pedido vai se montando enquanto você responde.</p>
       </div>
     </div>
   </section>
@@ -133,7 +130,7 @@
         <p>Para pedir um orçamento, responda as três etapas abaixo: como é o seu negócio, o que você precisa e como prefere ser contatado. Leva poucos minutos e não custa nada. A BlueShieldPro lê o pedido, conversa com você e envia a proposta por escrito, com o que entra no projeto, o prazo e o preço, antes de começar.</p>
       </div>
 
-      <div class="about-split">
+      <div class="about-split orc-grade">
 
         <div>
           <h2 class="sr-only" id="form-titulo">Formulário de orçamento</h2>
@@ -278,25 +275,40 @@
           </div>
         </div>
 
-        <aside aria-labelledby="canais-titulo">
-          <h2 id="canais-titulo">Prefere conversar?</h2>
-          <div class="corpo">
-            <p>Se você prefere explicar falando, chame no WhatsApp. Se prefere escrever com calma, mande um e-mail: ele já abre com um roteiro curto para você completar.</p>
-          </div>
-          <div class="form-etapas-acoes">
-            <a class="btn btn-primary" data-whats href="#">Chamar no WhatsApp</a>
-            <a class="btn btn-ghost" href="mailto:blueshieldpro01@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20BlueShieldPro.%0D%0A%0D%0AQuero%20pedir%20um%20or%C3%A7amento.%0D%0A%0D%0AEmpresa%3A%20%0D%0ARamo%3A%20%0D%0ACidade%3A%20%0D%0AO%20que%20preciso%3A%20%0D%0APrazo%3A%20%0D%0AMelhor%20contato%20%28WhatsApp%20ou%20e-mail%29%3A%20%0D%0A">Escrever um e-mail</a>
-          </div>
-          <div class="corpo" style="margin-top: 24px;">
-            <p>O endereço é <a href="mailto:blueshieldpro01@gmail.com">blueshieldpro01@gmail.com</a>. Você fala direto com quem vai fazer o projeto.</p>
+        <aside class="orc-lado" aria-labelledby="previa-titulo">
+          <div class="orc-previa" data-previa aria-live="polite">
+            <div class="orc-previa-topo">
+              <span class="orc-previa-tag">Rascunho do seu pedido</span>
+              <span class="orc-previa-pct"><b data-pv-pct>0</b>%</span>
+            </div>
+            <h2 id="previa-titulo" class="orc-previa-tit" data-pv-titulo>Seu projeto</h2>
+            <div class="orc-previa-barra"><i data-pv-barra></i></div>
+            <dl class="orc-previa-dados">
+              <div><dt>Ramo</dt><dd data-pv="Ramo">a escolher</dd></div>
+              <div><dt>Cidade</dt><dd data-pv="Cidade">a escolher</dd></div>
+              <div><dt>O que precisa</dt><dd data-pv="O que precisa">a escolher</dd></div>
+              <div><dt>Para quando</dt><dd data-pv="Prazo desejado">a escolher</dd></div>
+            </dl>
+            <p class="orc-previa-desc" data-pv-desc>Conte em poucas palavras o que você precisa e o resumo aparece aqui.</p>
+            <p class="orc-previa-pe">Depois de enviar, a proposta volta por escrito com o que entra, o prazo e o preço.</p>
           </div>
 
-          <h2 style="margin-top: 72px;">Antes de pedir</h2>
-          <div class="corpo">
-            <p>O orçamento não custa nada e não obriga a nada. Você só paga se aprovar a proposta por escrito.</p>
-            <p>Atendemos online em todo o Brasil e pessoalmente em <a href="campinas.html">Campinas e região</a>. Se preferir uma conversa presencial, é só marcar essa opção na última etapa.</p>
-            <p>Quer entender melhor primeiro? Veja <a href="processo.html">como funciona um projeto, etapa por etapa</a>, as <a href="faq.html">dúvidas mais comuns sobre preço e prazo</a> e os <a href="portfolio.html">trabalhos já entregues</a>.</p>
+          <div class="orc-blocos">
+            <div class="orc-bloco"><i>R$ 0</i><b>Orçamento sem custo</b><span>e sem compromisso</span></div>
+            <div class="orc-bloco"><i>01</i><b>Proposta por escrito</b><span>escopo, prazo e preço</span></div>
+            <div class="orc-bloco"><i>02</i><b>Você decide depois</b><span>nada é cobrado antes</span></div>
+            <a class="orc-bloco" href="campinas.html"><i>03</i><b>Presencial na região</b><span>Campinas e cidades vizinhas</span></a>
           </div>
+
+          <div class="orc-canais">
+            <b>Prefere conversar?</b>
+            <p>Chame no WhatsApp ou escreva para <a href="mailto:blueshieldpro01@gmail.com">blueshieldpro01@gmail.com</a>. Você fala direto com quem faz o projeto.</p>
+            <div class="form-etapas-acoes">
+              <a class="btn btn-primary" data-whats href="https://wa.me/5519998334896">Chamar no WhatsApp</a>
+              <a class="btn btn-ghost" href="mailto:blueshieldpro01@gmail.com?subject=Pedido%20de%20or%C3%A7amento">Escrever um e-mail</a>
+            </div>
+          </div>
+          <p class="orc-links">Antes, quer entender melhor? Veja <a href="processo.html">como funciona um projeto</a>, as <a href="faq.html">dúvidas sobre preço e prazo</a> e os <a href="portfolio.html">trabalhos entregues</a>.</p>
         </aside>
 
       </div>
@@ -356,5 +368,6 @@
 
 <script src="js/main.js" defer></script>
 <script src="/js/motion.js" defer></script>
+<script src="/js/paginas.js" defer></script>
 </body>
 </html>

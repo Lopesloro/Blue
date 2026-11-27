@@ -162,7 +162,6 @@
       <div class="h-astro" style="--x:90%;--y:74%;--w:140px" data-p="1.1" data-desk><div class="h-mini"><b>Domínio</b>registrado no nome do cliente</div></div>
     </div>
     <div class="h-wrap">
-      <p class="h-chip" data-intro><i></i>Campinas e todo o Brasil</p>
       <h1 id="hero-titulo" data-intro>
         <span class="h-linha"><span>Criação de sites</span></span>
         <span class="h-linha"><span>e sistemas do jeito</span></span>
@@ -189,6 +188,13 @@
     </a>
   </section>
 
+  <!-- 1b. FAIXA CURVA DE TELAS (Ripen) -->
+  <section class="h-curva" aria-label="Telas de projetos">
+    <div class="h-curva-palco" data-curva aria-hidden="true"
+      data-telas="midia/trabalhos/cintia-godoy-640.webp,midia/telas/painel.svg,midia/telas/whatsapp.svg,midia/trabalhos/phaguas-640.webp,midia/telas/agenda.svg,midia/telas/proposta.svg,midia/telas/busca.svg,midia/telas/automacao.svg"></div>
+    <p class="h-curva-legenda">Sites no ar de clientes e exemplos ilustrativos de telas de sistema</p>
+  </section>
+
   <!-- 2. PROVA IMEDIATA -->
   <div class="h-prova" data-marquee aria-label="Trabalhos no ar e garantias">
     <div class="h-prova-trilho">
@@ -211,6 +217,21 @@
       </div>
       <p class="h-rotulo" style="margin-top:clamp(56px,7vw,112px)">Para que serve</p>
       <h2 id="dor-titulo" class="h-frase" data-palavras>O cliente procurou no Google, não achou você e fechou com o concorrente. Enquanto isso, a sua equipe passa a tarde copiando número de uma planilha para outra.</h2>
+      <div class="h-caminho" data-caminho>
+        <div class="h-caminho-topo">
+          <p class="h-caminho-tit">O caminho de quem procura você</p>
+          <div class="h-caminho-troca" role="group" aria-label="Comparar">
+            <button type="button" class="on" data-rota="sem" aria-pressed="true">Sem site</button>
+            <button type="button" data-rota="com" aria-pressed="false">Com site</button>
+          </div>
+        </div>
+        <div class="h-caminho-palco">
+          <canvas data-caminho-cv aria-hidden="true"></canvas>
+          <div class="h-no" data-no><span class="anel"></span><b>Pesquisa no Google</b><small>“dentista em Campinas”</small></div>
+          <div class="h-no" data-no><span class="anel"></span><b data-t-meio>Não encontra nada</b><small data-s-meio>só um telefone, ou um perfil parado</small></div>
+          <div class="h-no" data-no><span class="anel"></span><b data-t-fim>Fecha com o concorrente</b><small data-s-fim>o cliente estava procurando você</small></div>
+        </div>
+      </div>
       <ul class="h-dores" data-filetes>
         <li><b>Quem procura não acha a sua empresa</b><span><strong>O que resolve:</strong> um site que mostra o que você faz e onde atende, com caminho curto para chamar.</span></li>
         <li><b>O resultado do mês só aparece no dia 10</b><span><strong>O que resolve:</strong> um painel com o número de hoje, puxado dos sistemas que você já usa.</span></li>
@@ -555,5 +576,6 @@
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="js/motion.js" defer></script>
+<script src="js/paginas.js" defer></script>
 </body>
 </html>

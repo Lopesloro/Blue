@@ -103,6 +103,139 @@ void main(){
   };
   addEventListener('scroll', aoRolar, { passive: true });
 
+  /* ---------- faixa curva de telas (Ripen): fileira correndo por dentro de um cilindro.
+     Cada tela é cortada em tiras verticais, cada tira uma face do arco; um
+     rotateY leva a tela inteira pela curva. CSS puro depois de montado. ---------- */
+  (() => {
+    const host = $('[data-curva]');
+    if (!host) return;
+    const TELAS = (host.dataset.telas || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (!TELAS.length) return;
+    TELAS.forEach(s => { new Image().src = s; });
+    const FATIAS = 14, CAMERA = 1.6, ALT = 64, ASP = 16 / 9, VAO = 7, EIXO = 50, CURVA = 72 * Math.PI / 180, FADE = 9, VEL = 4.2;
+    let MAXW = 50, ultimo = '';
+    const arco = b => (CAMERA - 1 + Math.cos(b)) / (2 * CAMERA * Math.sin(b));
+    const id = 'cv' + Math.random().toString(36).slice(2, 7);
+    const estilo = document.createElement('style'); document.head.appendChild(estilo);
+    const faixa = document.createElement('div'); faixa.className = 'h-curva-faixa'; faixa.style.opacity = 0; host.appendChild(faixa);
+    const medir = (w, h) => {
+      const alt = Math.min(ALT / 100 * h, MAXW / 100 * w / ASP);
+      const raio = w * arco(CURVA), grau = r => r * 180 / Math.PI;
+      const uni = grau(alt / raio), passo = (ASP + VAO / 100) * uni, lim = grau(CURVA) + ASP * uni / 2;
+      const col = Math.min(40, Math.max(2, Math.ceil(2 * lim / passo)));
+      const varre = +(col * passo / 2).toFixed(4);
+      return { col, varre, uni: +uni.toFixed(4), lim: +Math.min(varre, lim).toFixed(4) };
+    };
+    const montar = () => {
+      const { width, height } = host.getBoundingClientRect();
+      if (!width || !height) return;
+      MAXW = width < 700 ? 78 : 32;
+      const L = medir(width, height);
+      const chave = `${L.col}|${L.varre}|${L.uni}`;
+      if (chave === ultimo) return; ultimo = chave;
+      const u = n => `calc(${+n.toFixed(4)} * min(${ALT}cqh, ${+(MAXW / ASP).toFixed(4)}cqw))`;
+      const r = 100 * arco(CURVA), raio = `${+r.toFixed(3)}cqw`;
+      const gira = d => `translateZ(${raio}) rotateY(${+d.toFixed(4)}deg) translateZ(-${raio})`;
+      const some = +((L.varre - L.lim) / (2 * L.varre || 1) * 100).toFixed(4);
+      estilo.textContent = `@keyframes ${id}{from{transform:${gira(-L.varre)}}to{transform:${gira(L.varre)}}` +
+        `0%,${some}%,${100 - some}%,100%{visibility:hidden}${some + .001}%,${100 - some - .001}%{visibility:visible}}` +
+        `@media(prefers-reduced-motion:reduce){.${id}{animation-play-state:paused}}`;
+      const parte = ASP / FATIAS, dur = L.col * VEL;
+      const masc = `linear-gradient(90deg,transparent,#000 ${FADE}%,#000 ${100 - FADE}%,transparent)`;
+      Object.assign(faixa.style, { perspective: `${+(r * CAMERA).toFixed(3)}cqw`, perspectiveOrigin: `50% ${EIXO}%`, maskImage: masc, webkitMaskImage: masc });
+      faixa.innerHTML = '';
+      for (let t = 0; t < L.col; t++) {
+        const primeiro = L.col - 1 - t;
+        const tela = document.createElement('div');
+        tela.className = id;
+        Object.assign(tela.style, { position: 'absolute', left: `calc(50% - ${u(ASP / 2)})`, top: `calc(${EIXO}% - ${u(.5)})`,
+          width: u(ASP), height: u(1), transformStyle: 'preserve-3d', animation: `${id} ${dur}s linear ${-t * VEL}s infinite` });
+        const imgs = [];
+        for (let k = 0; k < FATIAS; k++) {
+          const s = document.createElement('div'); s.className = 'h-curva-tira';
+          if (k === 0) s.style.borderRadius = '12px 0 0 12px';
+          if (k === FATIAS - 1) s.style.borderRadius = '0 12px 12px 0';
+          Object.assign(s.style, { left: u((ASP - parte) / 2), width: k === FATIAS - 1 ? u(parte) : `calc(${u(parte)} + 1px)`, height: u(1), transform: gira((ASP / 2 - (k + .5) * parte) * L.uni) });
+          const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.decoding = 'async';
+          Object.assign(img.style, { left: u(-k * parte), width: u(ASP), height: u(1) });
+          img.src = TELAS[primeiro % TELAS.length];
+          s.appendChild(img); tela.appendChild(s); imgs.push(img);
+        }
+        tela.addEventListener('animationiteration', e => {
+          const volta = Math.round(e.elapsedTime / dur);
+          const src = TELAS[(volta * L.col + primeiro) % TELAS.length];
+          imgs.forEach(i => { i.src = src; });
+        });
+        faixa.appendChild(tela);
+      }
+      requestAnimationFrame(() => { faixa.style.opacity = 1; });
+      setTimeout(() => { faixa.style.opacity = 1; }, 400);
+    };
+    new ResizeObserver(() => { clearTimeout(montar.t); montar.t = setTimeout(montar, 80); }).observe(host);
+    montar();
+  })();
+
+  /* ---------- caminho de quem procura (Boron): faíscas de nó em nó.
+     Sem site, chegam cinza e se apagam no meio; com site, laranja até o fim. ---------- */
+  (() => {
+    const box = $('[data-caminho]'), cv = $('[data-caminho-cv]');
+    if (!box || !cv) return;
+    const ctx = cv.getContext('2d');
+    const palco = cv.parentElement;
+    const nos = $$('[data-no]', box), aneis = nos.map(n => $('.anel', n));
+    const T = { sem: ['Não encontra nada', 'só um telefone, ou um perfil parado', 'Fecha com o concorrente', 'o cliente estava procurando você'],
+      com: ['Encontra o seu site', 'entende o que você faz e onde atende', 'Chama no seu WhatsApp', 'o pedido chega para você'] };
+    const tm = $('[data-t-meio]', box), sm = $('[data-s-meio]', box), tf = $('[data-t-fim]', box), sf = $('[data-s-fim]', box);
+    let rota = 'sem', pts = [], W = 0, H = 0, visivel = false, tocou = false;
+    const faiscas = [], calor = [0, 0, 0];
+    const medir = () => {
+      const dpr = Math.min(2, devicePixelRatio || 1), r = palco.getBoundingClientRect();
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = aneis.map(el => { const q = el.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2]; });
+    };
+    const troca = nova => {
+      rota = nova; box.classList.toggle('com-site', rota === 'com');
+      $$('[data-rota]', box).forEach(b => { const on = b.dataset.rota === rota; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const t = T[rota]; tm.textContent = t[0]; sm.textContent = t[1]; tf.textContent = t[2]; sf.textContent = t[3];
+      faiscas.length = 0;
+    };
+    $$('[data-rota]', box).forEach(b => b.addEventListener('click', () => { tocou = true; troca(b.dataset.rota); }));
+    new ResizeObserver(medir).observe(palco); medir();
+    new IntersectionObserver(([en]) => { visivel = en.isIntersecting; }).observe(box);
+    const largo2 = () => W > 700;
+    const pos = k => {
+      const i = Math.min(1, Math.floor(k)), f = k - i, a = pts[i], b = pts[i + 1];
+      const arcoY = Math.sin(f * Math.PI) * (largo2() ? -24 : 0), arcoX = largo2() ? 0 : Math.sin(f * Math.PI) * 18;
+      return [a[0] + (b[0] - a[0]) * f + arcoX, a[1] + (b[1] - a[1]) * f + arcoY];
+    };
+    let nasce = 0, ult = 0, autoT = 0;
+    const quadro = agora => {
+      requestAnimationFrame(quadro);
+      if (!visivel || document.hidden || pts.length < 3) { ult = 0; return; }
+      const dt = ult ? Math.min(.05, (agora - ult) / 1000) : 1 / 60; ult = agora;
+      if (!tocou && !reduce) { autoT += dt; if (autoT > 5.5) { autoT = 0; troca(rota === 'sem' ? 'com' : 'sem'); } }
+      nasce -= dt;
+      if (nasce <= 0) { nasce = reduce ? 1 : .18; faiscas.push({ k: 0, v: .34 + Math.random() * .16, o: (Math.random() - .5) * 10, s: 1.4 + Math.random() * 1.8, a: 1 }); calor[0] = 1; }
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1; ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(119,115,108,.45)';
+      ctx.beginPath(); for (let k = 0; k <= 2.0001; k += .02) { const p = pos(k); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); ctx.setLineDash([]);
+      for (let i = faiscas.length - 1; i >= 0; i--) {
+        const f = faiscas[i], antes = f.k;
+        f.k += f.v * dt;
+        if (antes < 1 && f.k >= 1) calor[1] = 1;
+        if (rota === 'sem' && f.k > 1) f.a -= dt * 1.6; // sem site o caminho morre no meio
+        if (f.k >= 2 || f.a <= 0) { if (f.k >= 2) calor[2] = 1; faiscas.splice(i, 1); continue; }
+        const [x, y0] = pos(f.k), y = y0 + f.o * Math.sin(f.k * Math.PI);
+        const cor = rota === 'com' ? `rgba(226,85,47,${(.95 * f.a).toFixed(2)})` : `rgba(119,115,108,${(.8 * f.a).toFixed(2)})`;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, f.s * 5);
+        g.addColorStop(0, cor); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, f.s * 5, 0, 7); ctx.fill();
+      }
+      calor.forEach((c, i) => { nos[i].classList.toggle('quente', c > .35); calor[i] *= .9; });
+    };
+    requestAnimationFrame(quadro);
+  })();
+
   /* ---------- trilho de etiquetas por cargo, pêndulo amortecido (M19, do Boron) ---------- */
   (() => {
     const lista = $('[data-trilho]');
