@@ -42,7 +42,7 @@
     const campos = $$('[data-pv]', pv), desc = $('[data-pv-desc]', pv), tit = $('[data-pv-titulo]', pv);
     const pct = $('[data-pv-pct]', pv), barra = $('[data-pv-barra]', pv);
     const descPadrao = desc.textContent;
-    const obrig = ['Ramo', 'Cidade', 'O que precisa', 'Prazo desejado', 'Descrição do pedido', 'Nome', 'WhatsApp', 'Prefere contato por'];
+    const obrig = ['Ramo', 'Cidade', 'O que precisa', 'Prazo desejado', 'Pedido', 'Nome', 'WhatsApp', 'Prefere contato por'];
     const atualiza = () => {
       const f = new FormData(form);
       campos.forEach(dd => {
@@ -51,7 +51,7 @@
       });
       const empresa = (f.get('Nome da empresa') || '').toString().trim(), precisa = (f.get('O que precisa') || '').toString();
       tit.textContent = precisa ? `${precisa}${empresa ? ' para ' + empresa : ''}` : (empresa ? `Projeto da ${empresa}` : 'Seu projeto');
-      const d = (f.get('Descrição do pedido') || '').toString().trim();
+      const d = (f.get('Pedido') || '').toString().trim();
       desc.textContent = d ? (d.length > 180 ? d.slice(0, 177) + '…' : d) : descPadrao;
       desc.classList.toggle('vazio', !d);
       const feitos = obrig.filter(k => (f.get(k) || '').toString().trim()).length;
