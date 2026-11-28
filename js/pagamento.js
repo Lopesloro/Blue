@@ -178,6 +178,20 @@
     elErro.hidden = false;
   }
 
+  var NOMES_PLANO = { basico: 'Analista', medium: 'Gestor', premium: 'Empresário', marketing: 'Marketing e Vendas', design: 'Design e Produto' };
+  function erroComWhats() {
+    if (!elErro) return;
+    var texto = 'Olá! Quero comprar as Skills de IA, plano ' + (NOMES_PLANO[planoAtual] || planoAtual || '') + '. O Pix do site não gerou.';
+    elErro.textContent = 'O Pix automático está fora do ar neste momento. ';
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/5519998334896?text=' + encodeURIComponent(texto);
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Finalize pelo WhatsApp: mandamos o Pix na hora.';
+    a.addEventListener('click', function () { medir('pix_whatsapp', { plano: planoAtual }); });
+    elErro.appendChild(a);
+    elErro.hidden = false;
+  }
+
   var form = etapas.dados;
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -206,7 +220,8 @@
       .then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(j); }); })
       .then(mostrarPix)
       .catch(function (j) {
-        erro((j && j.erro) ? j.erro : 'Não foi possível gerar o Pix. Tente de novo.');
+        if (j && j.erro) erro(j.erro);
+        else erroComWhats();   // servidor fora do ar: a venda segue pelo WhatsApp
         medir('pix_falhou', { plano: planoAtual });
       })
       .finally(function () {

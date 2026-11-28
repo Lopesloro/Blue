@@ -368,10 +368,17 @@
           return;
         }
         medirIda(chave, 'checkout-falhou');
-        window.alert('Não consegui abrir o pagamento agora. '
-          + 'Tente de novo em alguns segundos. Se insistir, '
-          + 'escreva para blueshieldpro01@gmail.com que a gente '
-          + 'manda o link na mão.');
+        /* Servidor de pagamento fora do ar (o plano free do Render suspende
+           sem aviso). Em vez de "tente de novo", a venda segue pelo WhatsApp
+           com o plano e o preço já escritos: o dono manda o Pix na mão. */
+        var plano = CONFIG.planos[chave];
+        var rotulo = plano ? (plano.nome + ' (R$ ' + plano.unico.toFixed(2).replace('.', ',') + ')') : chave;
+        var texto = 'Olá! Quero comprar as Skills de IA, plano ' + rotulo + '. O pagamento do site não abriu.';
+        if (window.confirm('O pagamento online está fora do ar neste momento. '
+          + 'Quer finalizar pelo WhatsApp? A gente manda o Pix na hora e a entrega sai do mesmo jeito.')) {
+          medirIda(chave, 'checkout-whatsapp');
+          window.location.href = 'https://wa.me/5519998334896?text=' + encodeURIComponent(texto);
+        }
       });
 
     return true;
