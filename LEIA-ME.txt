@@ -147,7 +147,7 @@ começo, com informação verdadeira. Arquivos da raiz:
   sitemap.xml   lista as páginas que devem aparecer na busca.
                 Fora dele de propósito: obrigado.html (noindex),
                 contato.html, blog.html e tecnologias.html
-                (redirecionamentos).
+                (redirecionamentos 301 no painel do Render).
   robots.txt    libera todos os robôs de busca e de IA. Não
                 bloqueia nada de conteúdo.
   llms.txt      resumo do site em texto simples. Nenhum
@@ -247,11 +247,11 @@ f) REDIRECIONAMENTOS (uma vez só)
    contato.html -> /orcamento.html
    blog.html -> /
    tecnologias.html -> /servicos.html
-   Hoje esses três arquivos são páginas-ponte (meta refresh).
-   Para virar 301 de verdade: Render -> Dashboard -> serviço
-   -> Redirects/Rewrites, cadastre as três regras como
-   "Redirect" e depois APAGUE os três arquivos do repositório.
-   O Render ignora a regra enquanto o arquivo existir.
+   FEITO em 29/11/2026: as três regras estão em Render ->
+   serviço BlueShieldPro (conta "My Workspace") ->
+   Redirects/Rewrites, como Redirect 301, e os três arquivos
+   saíram do repositório. Não recriar esses arquivos: o Render
+   ignora a regra quando o arquivo existe.
 
 g) MEDIR TRÁFEGO DE IA (opcional)
    No GA4, criar um segmento com origem chatgpt.com,
@@ -300,9 +300,6 @@ politica-privacidade.html      Política de Privacidade
 termos-de-uso.html             Termos de Uso
 obrigado.html                  Pós-compra das Skills (fora do
                                sitemap, noindex)
-contato.html                   Ponte para orcamento.html (fora)
-blog.html                      Ponte para a home (fora)
-tecnologias.html               Ponte para servicos.html (fora)
 
 Arquivos de apoio:
 
