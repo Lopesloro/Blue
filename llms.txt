@@ -1,6 +1,6 @@
 # BlueShieldPro
 
-> A BlueShieldPro faz sites, sistemas para organizar a empresa e automações sob medida para empresas de qualquer porte, de consultórios, escritórios e lojas a indústrias, e também vende Skills de IA. Cada projeto parte da rotina de quem vai usar. O atendimento é online para todo o Brasil e presencial em Campinas e região. Você explica em palavras simples, recebe preço e prazo por escrito antes de começar e fala direto com quem faz.
+> A BlueShieldPro faz sites, sistemas para organizar a empresa e automações sob medida para empresas de qualquer porte, de consultórios, escritórios e lojas a indústrias e grandes empresas, e também vende Skills de IA. Cada projeto parte da rotina de quem vai usar. O atendimento é online para todo o Brasil e presencial em Campinas e região. Você explica em palavras simples, recebe preço e prazo por escrito antes de começar e fala direto com quem faz.
 
 - Empresa: BlueShieldPro, Microempreendedor Individual (MEI), CNPJ 68.117.082/0001-92
 - E-mail: blueshieldpro01@gmail.com
@@ -24,7 +24,7 @@
 - [Site para clínica médica e consultório](https://blueshieldpro.com.br/site-para-clinica-medica.html): médicos, especialidades e convênios, pedido de horário sem telefonar, seguindo a Resolução CFM nº 2.336/2023; quando a clínica precisa, também o sistema de agenda com lembrete pelo WhatsApp.
 - [Site para escritório de contabilidade](https://blueshieldpro.com.br/site-para-contabilidade.html): serviços do escritório, troca de contador e pedidos de abertura de empresa, com área do cliente para enviar documentos quando fizer sentido.
 - [Site para advogado e escritório de advocacia](https://blueshieldpro.com.br/site-para-advogado.html): áreas de atuação, artigos informativos e contato sem tom de venda, seguindo o Provimento 205/2021 da OAB.
-- [Sistema para pequena indústria (ERP)](https://blueshieldpro.com.br/sistema-para-industria.html): quando um sistema pronto basta e quando vale fazer sob medida; pedido, ordem de produção, estoque, compras e financeiro no mesmo lugar.
+- [Sistema para indústria (ERP)](https://blueshieldpro.com.br/sistema-para-industria.html): quando um sistema pronto basta e quando vale fazer sob medida; pedido, ordem de produção, estoque, compras e financeiro no mesmo lugar.
 - [Criação de sites e sistemas em Campinas e região](https://blueshieldpro.com.br/campinas.html): atendimento presencial em Campinas e cidades vizinhas, como Valinhos, Vinhedo, Paulínia, Sumaré, Hortolândia, Indaiatuba, Jaguariúna e Americana; online no resto do Brasil.
 - [Todos os segmentos](https://blueshieldpro.com.br/solucoes.html): as páginas acima e os ramos atendidos sem página própria (estética e beleza, restaurantes, academias, imobiliárias, comércio e lojas, distribuidoras, agronegócio).
 
