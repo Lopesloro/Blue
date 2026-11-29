@@ -181,7 +181,9 @@
   var NOMES_PLANO = { basico: 'Analista', medium: 'Gestor', premium: 'Empresário', marketing: 'Marketing e Vendas', design: 'Design e Produto' };
   function erroComWhats() {
     if (!elErro) return;
-    var texto = 'Olá! Quero comprar as Skills de IA, plano ' + (NOMES_PLANO[planoAtual] || planoAtual || '') + '. O Pix do site não gerou.';
+    /* o preço vem do resumo que o skills.js preencheu a partir do CONFIG (fonte única), igual ao caminho do cartão */
+    var total = ((d.querySelector('[data-sum-total]') || {}).textContent || '').trim();
+    var texto = 'Olá! Quero comprar as Skills de IA, plano ' + (NOMES_PLANO[planoAtual] || planoAtual || '') + (total ? ' (' + total + ')' : '') + '. O Pix do site não gerou.';
     elErro.textContent = 'O Pix automático está fora do ar neste momento. ';
     var a = document.createElement('a');
     a.href = 'https://wa.me/5519998334896?text=' + encodeURIComponent(texto);
