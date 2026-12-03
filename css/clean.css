@@ -74,6 +74,9 @@ h1 em, h2 em, h3 em { font-family: var(--serifa); font-style: italic; font-weigh
 .h-ticker { overflow: hidden; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .h-ticker-trilho { display: flex; width: max-content; animation: h-ticker 48s linear infinite; }
 .h-ticker:hover .h-ticker-trilho { animation-play-state: paused; }
+/* Página de orçamento: a faixa fica parada enquanto a pessoa preenche. */
+html:has(#form-orcamento) .h-ticker-trilho { animation: none; }
+.orc-resumo { margin-top: 56px; }
 .h-ticker-trilho span, .h-ticker-trilho a { font: 500 12px/44px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .02em; white-space: nowrap; padding-inline: 22px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .h-ticker-trilho span::before, .h-ticker-trilho a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
 .h-ticker-trilho a { color: var(--fundo) !important; }

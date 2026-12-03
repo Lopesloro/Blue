@@ -14,6 +14,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const home = !!$('.conteudo--home');
+  const form0 = !!$('#form-orcamento');
   const pagina = location.pathname.split('/').pop() || 'index.html';
   const semBlocos = ['orcamento.html', 'obrigado.html', 'politica-privacidade.html', 'termos-de-uso.html', 'skills.html'];
 
@@ -62,7 +63,10 @@
     form.addEventListener('input', atualiza); form.addEventListener('change', atualiza); atualiza();
   })();
 
-  if (reduce) return;
+  /* Página de orçamento: nada entra animado. O título e os quadros ao lado do
+     formulário já nascem no lugar, para a pessoa ler e começar a preencher sem
+     esperar. (O rascunho ao vivo acima continua funcionando.) */
+  if (reduce || form0) return;
 
   /* ---------- títulos palavra por palavra ---------- */
   const alvosSplit = home ? [] : $$('.hero--pagina h1, main .titulo-secao, .chamada-final h2');
