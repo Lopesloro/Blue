@@ -157,6 +157,10 @@ window.setTimeout(function () {
    Nada aqui identifica a pessoa: e so a origem da visita e as paginas
    vistas, o mesmo que o GA4 ja registra.
    ============================================================ */
+// Fila do Clarity (o mesmo formato do script oficial): como clarity.js carrega
+// em async, o que for enviado antes dele fica guardado e e entregue quando ele chega.
+window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+
 window.BSP_VISITA = (function () {
   var vazio = { primeira: null, sessao: null, paginas: [] };
   try {
