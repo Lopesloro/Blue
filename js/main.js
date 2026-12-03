@@ -43,7 +43,7 @@ const BSP = {
 
 // Dispara a conversão no Google Ads e o evento de lead no Google Analytics 4.
 // Silencioso se o gtag ainda não carregou — nunca quebra a página.
-function bspConversao(sendTo, valor, origem) {
+function bspConversao(sendTo, valor, origem, extra) {
   /* Meta vem PRIMEIRO, de proposito.
 
      O `return` do gtag logo abaixo aborta a funcao inteira quando o Google
@@ -55,8 +55,9 @@ function bspConversao(sendTo, valor, origem) {
      campanha de lead no Meta rodava cega, sem evento para otimizar e sem
      custo por lead no Gerenciador. */
   var idEvento = 'Lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  var interno = !!window.BSP_INTERNO;   // teste interno: so o GA4 fica sabendo, marcado como interno
 
-  if (typeof fbq === 'function') {
+  if (!interno && typeof fbq === 'function') {
     fbq('track', 'Lead', {
       value: valor,
       currency: 'BRL',
@@ -68,7 +69,7 @@ function bspConversao(sendTo, valor, origem) {
      dois e conta uma vez. Isso atravessa bloqueador de anuncio e ITP, e cobre
      o caso ja medido em 09/09/2026 na Anchorline, onde o fbevents carregava,
      inicializava e nao mandava nada. */
-  try {
+  if (!interno) try {
     fetch('https://blue-skills-api.onrender.com/meta/evento', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -89,16 +90,14 @@ function bspConversao(sendTo, valor, origem) {
   if (typeof gtag !== 'function') return;
 
   // Google Ads: conversão da campanha.
-  gtag('event', 'conversion', { send_to: sendTo, value: valor, currency: 'BRL' });
+  if (!interno) gtag('event', 'conversion', { send_to: sendTo, value: valor, currency: 'BRL' });
 
   // Google Analytics 4: evento de lead. O ID vem de js/google.js.
+  // `extra` diz de qual pagina e de qual botao veio (ex.: WhatsApp do topo).
   if (window.BSP_GA4_ID) {
-    gtag('event', 'generate_lead', {
-      send_to: window.BSP_GA4_ID,
-      value: valor,
-      currency: 'BRL',
-      method: origem || 'site'
-    });
+    var params = { send_to: window.BSP_GA4_ID, value: valor, currency: 'BRL', method: origem || 'site' };
+    if (extra) Object.keys(extra).forEach(function (k) { params[k] = extra[k]; });
+    gtag('event', 'generate_lead', params);
   }
 }
 
@@ -144,6 +143,104 @@ window.setTimeout(function () {
     }, true);
   } catch (e) {}
 })();
+
+/* ============================================================
+   VISIBILIDADE: de onde a pessoa veio e o que ela fez.
+
+   O GA4 so mostra numeros somados; nao diz de onde veio QUEM pediu
+   orcamento. Aqui a origem da visita fica guardada no proprio navegador
+   (primeira visita: localStorage, 90 dias; esta visita: sessionStorage)
+   e vai junto no pedido de orcamento, em campos ocultos. Assim cada
+   e-mail do Web3Forms ja chega dizendo "veio do Google", "veio do
+   anuncio do Instagram", "veio do ChatGPT" etc.
+
+   Nada aqui identifica a pessoa: e so a origem da visita e as paginas
+   vistas, o mesmo que o GA4 ja registra.
+   ============================================================ */
+window.BSP_VISITA = (function () {
+  var vazio = { primeira: null, sessao: null, paginas: [] };
+  try {
+    var q = new URLSearchParams(location.search);
+    var ref = document.referrer || '';
+    var refHost = '';
+    try { refHost = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    if (refHost === location.hostname.replace(/^www\./, '')) refHost = '';
+
+    var utmS = q.get('utm_source'), utmM = q.get('utm_medium'), utmC = q.get('utm_campaign');
+    var fonte;
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) fonte = 'Google Ads (anúncio)';
+    else if (q.get('fbclid') || /facebook|instagram|^ig$|^fb$|meta/i.test(utmS || '')) fonte = (/paid|cpc|ads|anuncio/i.test(utmM || '') || q.get('fbclid') && /ads|paid/i.test(utmM || '')) ? 'Meta (anúncio Instagram/Facebook)' : 'Instagram/Facebook';
+    else if (utmS) fonte = utmS + (utmM ? ' / ' + utmM : '');
+    else if (/chatgpt\.com|openai\.com/.test(refHost)) fonte = 'ChatGPT';
+    else if (/perplexity\.ai/.test(refHost)) fonte = 'Perplexity';
+    else if (/gemini\.google\.com/.test(refHost)) fonte = 'Gemini';
+    else if (/claude\.ai/.test(refHost)) fonte = 'Claude';
+    else if (/copilot\.microsoft\.com/.test(refHost)) fonte = 'Copilot';
+    else if (/(^|\.)google\./.test(refHost)) fonte = 'Google (busca)';
+    else if (/bing\.com|duckduckgo\.com|search\.yahoo|ecosia\.org/.test(refHost)) fonte = 'Outra busca (' + refHost + ')';
+    else if (/instagram\.com/.test(refHost)) fonte = 'Instagram';
+    else if (/facebook\.com|fb\.com/.test(refHost)) fonte = 'Facebook';
+    else if (/linkedin\.com|lnkd\.in/.test(refHost)) fonte = 'LinkedIn';
+    else if (/whatsapp|wa\.me/.test(refHost)) fonte = 'WhatsApp';
+    else if (refHost) fonte = 'Link em ' + refHost;
+    else fonte = 'Direto (digitou o endereço, favorito ou app)';
+
+    var agora = new Date();
+    var entrada = location.pathname || '/';
+    var registro = { fonte: fonte, campanha: utmC || '', entrada: entrada, quando: agora.toISOString().slice(0, 10) };
+
+    // Esta visita: grava so na primeira pagina da sessao.
+    var sessao = JSON.parse(sessionStorage.getItem('bsp_visita') || 'null');
+    if (!sessao) { sessao = registro; sessionStorage.setItem('bsp_visita', JSON.stringify(sessao)); }
+
+    // Primeira visita de todas: guarda por 90 dias.
+    var primeira = JSON.parse(localStorage.getItem('bsp_primeira_visita') || 'null');
+    if (!primeira || (agora - new Date(primeira.quando)) > 90 * 864e5) {
+      primeira = registro; localStorage.setItem('bsp_primeira_visita', JSON.stringify(primeira));
+    }
+
+    // Paginas vistas nesta visita (ultimas 12).
+    var paginas = JSON.parse(sessionStorage.getItem('bsp_paginas') || '[]');
+    if (paginas[paginas.length - 1] !== entrada) paginas.push(entrada);
+    paginas = paginas.slice(-12);
+    sessionStorage.setItem('bsp_paginas', JSON.stringify(paginas));
+
+    // Clarity: etiqueta a gravacao com a origem, para filtrar por "veio do Google", "veio do anuncio"...
+    try {
+      if (typeof window.clarity === 'function') {
+        window.clarity('set', 'origem', sessao.fonte);
+        if (sessao.campanha) window.clarity('set', 'campanha', sessao.campanha);
+        if (window.BSP_INTERNO) window.clarity('set', 'teste_interno', 'sim');
+      }
+    } catch (e) {}
+
+    return { primeira: primeira, sessao: sessao, paginas: paginas };
+  } catch (e) { return vazio; }
+})();
+
+// Envia evento ao GA4 com a pagina junto. Silencioso se o gtag nao carregou.
+function bspEvento(nome, params) {
+  // Clarity: o mesmo evento vira filtro de gravacao (ex.: ver so quem abandonou o orcamento).
+  try { if (typeof window.clarity === 'function') window.clarity('event', nome); } catch (e) {}
+  try {
+    if (typeof window.gtag !== 'function') return;
+    var p = { pagina: location.pathname };
+    if (params) Object.keys(params).forEach(function (k) { p[k] = params[k]; });
+    window.gtag('event', nome, p);
+  } catch (e) {}
+}
+
+// Em que parte da pagina o clique aconteceu (menu, topo, rodape, secao X...).
+function bspLocal(el) {
+  if (!el || !el.closest) return 'outro';
+  if (el.closest('.mobile-nav')) return 'menu_celular';
+  if (el.closest('header')) return 'menu';
+  if (el.closest('footer')) return 'rodape';
+  if (el.closest('.whatsapp-float, .wa-float, .btn-whats-float, [class*="flutuante"]')) return 'botao_flutuante';
+  var sec = el.closest('section');
+  if (sec) return sec.id || sec.getAttribute('aria-labelledby') || (sec.className || 'secao').split(' ')[0];
+  return 'outro';
+}
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -241,8 +338,49 @@ document.addEventListener('DOMContentLoaded', () => {
     // ---------- Conversão: clique em qualquer CTA de WhatsApp ----------
     document.addEventListener('click', e => {
       const link = e.target.closest('a[href*="wa.me"], [data-whats]');
-      if (link) bspConversao(BSP.conversaoWhatsapp, 1.0, 'whatsapp');
+      if (link) bspConversao(BSP.conversaoWhatsapp, 1.0, 'whatsapp', { pagina: location.pathname, local: bspLocal(link) });
     });
+  });
+
+  // ---------- Visibilidade: cliques, rolagem e tempo de leitura ----------
+  bloco('visibilidade', () => {
+    // Qual botão, card ou link interno a pessoa clicou, e em que parte da página.
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.matches('[data-whats], a[href*="wa.me"]')) return;
+      const href = a.getAttribute('href') || '';
+      if (/^(mailto:|tel:|#|javascript:)/i.test(href)) return;
+      let destino;
+      try { const u = new URL(a.href); if (u.hostname !== location.hostname) return; destino = u.pathname; } catch (_) { return; }
+      const texto = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      const local = bspLocal(a);
+      if (/orcamento/.test(destino)) bspEvento('clique_orcamento', { local: local, texto: texto });
+      else bspEvento('clique_link', { destino: destino, local: local, texto: texto });
+    }, true);
+
+    // A skills.html já tem medição própria (js/medicao.js): não duplica.
+    if (document.querySelector('script[src*="medicao.js"]')) return;
+
+    // Até onde leu: 25, 50, 75 e 100% da página.
+    const marcos = [25, 50, 75, 100];
+    const feitos = {};
+    const medirRolagem = () => {
+      const alt = document.documentElement.scrollHeight - innerHeight;
+      if (alt <= 0) return;
+      const pct = Math.round((scrollY / alt) * 100);
+      marcos.forEach(m => { if (pct >= m - 2 && !feitos[m]) { feitos[m] = 1; bspEvento('leitura_rolagem', { percentual: m }); } });
+    };
+    addEventListener('scroll', medirRolagem, { passive: true });
+
+    // Tempo com a página visível: 15 s, 45 s e 2 min. Enviado durante a
+    // visita, porque o navegador do Instagram fecha a aba sem avisar.
+    const tempos = [15, 45, 120];
+    let seg = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      seg += 1;
+      if (tempos.indexOf(seg) > -1) bspEvento('leitura_tempo', { segundos: seg });
+    }, 1000);
   });
 
   // ---------- Item ativo do menu ----------
@@ -371,7 +509,11 @@ document.addEventListener('DOMContentLoaded', () => {
         marcar(c, !ok);
         if (!ok && !primeiro) primeiro = c;
       });
-      if (primeiro) primeiro.focus();
+      if (primeiro) {
+        primeiro.focus();
+        // Onde as pessoas travam: o campo que barrou o avanco.
+        bspEvento('formulario_campo_invalido', { campo: primeiro.name || primeiro.id || 'campo', etapa: atual + 1 });
+      }
       return !primeiro;
     };
     form.addEventListener('input', e => {
@@ -384,7 +526,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const mostrar = (i, focar) => {
+      const antes = atual;
       atual = Math.max(0, Math.min(i, etapas.length - 1));
+      // So conta quando a pessoa avancou de verdade (nao no carregamento).
+      if (focar && atual > antes) bspEvento('formulario_etapa', { etapa: atual + 1, de: etapas.length });
       etapas.forEach((f, n) => f.classList.toggle('is-ativa', n === atual));
       barra.forEach((b, n) => b.classList.toggle('feita', n <= atual));
       if (focar) {
@@ -405,6 +550,42 @@ document.addEventListener('DOMContentLoaded', () => {
         if (voltar) { e.preventDefault(); mostrar(atual - 1, true); }
       });
     }
+
+    // Comecou a preencher? E desistiu antes de enviar?
+    let comecou = false, enviado = false;
+    form.addEventListener('change', () => {
+      if (comecou) return;
+      comecou = true;
+      bspEvento('formulario_inicio', { etapa: atual + 1 });
+    });
+    const abandono = () => {
+      if (comecou && !enviado && !form.dataset.abandonoEnviado) {
+        form.dataset.abandonoEnviado = '1';
+        bspEvento('formulario_abandono', { etapa: atual + 1, de: etapas.length || 1, transport_type: 'beacon' });
+      }
+    };
+    window.addEventListener('pagehide', abandono);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) abandono(); });
+
+    // Origem da visita em campos ocultos: o e-mail do pedido chega dizendo de onde a pessoa veio.
+    const oculto = (nome, valor) => {
+      let c = form.querySelector('input[type="hidden"][name="' + nome + '"]');
+      if (!c) { c = document.createElement('input'); c.type = 'hidden'; c.name = nome; form.appendChild(c); }
+      c.value = valor;
+    };
+    const preencherOrigem = () => {
+      const v = window.BSP_VISITA || {};
+      const ua = navigator.userAgent || '';
+      const app = /Instagram/i.test(ua) ? ' (dentro do app do Instagram)' : /FBAN|FBAV|FB_IAB/i.test(ua) ? ' (dentro do app do Facebook)' : '';
+      const aparelho = (/Mobi|Android|iPhone/i.test(ua) ? 'Celular' : 'Computador') + app;
+      if (v.sessao) oculto('Origem desta visita', v.sessao.fonte + (v.sessao.campanha ? ' | campanha: ' + v.sessao.campanha : '') + ' | entrou por ' + v.sessao.entrada);
+      if (v.primeira) oculto('Primeira visita ao site', v.primeira.fonte + (v.primeira.campanha ? ' | campanha: ' + v.primeira.campanha : '') + ' | em ' + v.primeira.quando.split('-').reverse().join('/') + ' | entrou por ' + v.primeira.entrada);
+      if (v.paginas && v.paginas.length) oculto('Páginas vistas antes de pedir', v.paginas.join(' > '));
+      oculto('Aparelho', aparelho);
+      oculto('Teste interno', window.BSP_INTERNO ? 'SIM' : 'não');
+    };
+    preencherOrigem();
+    form.addEventListener('focusin', preencherOrigem, { once: true });
 
     const moldura = form.closest('[data-form]') || document;
     const sucesso = moldura.querySelector('[data-form-sucesso]');
@@ -454,7 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (data.success) {
-          bspConversao(BSP.conversaoFormulario, 1.0, 'formulario_orcamento');
+          enviado = true;
+          bspConversao(BSP.conversaoFormulario, 1.0, 'formulario_orcamento', { pagina: location.pathname, fonte_visita: ((window.BSP_VISITA || {}).sessao || {}).fonte || '' });
           form.style.display = 'none';
           if (sucesso) {
             sucesso.hidden = false;
@@ -473,6 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Falha de rede ou desafio do Cloudflare: tenta uma vez pelo envio nativo.
         if ((err && err.reenviar || err instanceof TypeError) && !form.dataset.reenviado) {
           form.dataset.reenviado = '1';
+          enviado = true;
           bspConversao(BSP.conversaoFormulario, 1.0, 'formulario_orcamento_nativo');
           HTMLFormElement.prototype.submit.call(form);
           return;
